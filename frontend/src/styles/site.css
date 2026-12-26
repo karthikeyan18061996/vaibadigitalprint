@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+section[id] { scroll-margin-top: 5rem; }
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes logoFloat3D {
+      0%, 100% { transform: perspective(900px) rotateY(-6deg) rotateX(3deg) translateY(0px); }
+      50% { transform: perspective(900px) rotateY(6deg) rotateX(-3deg) translateY(-6px); }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 1; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo-3d-float { animation: logoFloat3D 6s ease-in-out infinite; transform-style: preserve-3d; }
+    .hero-enter { animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0, 0, 1) both; }
+    .hero-enter-delay { animation: fadeSlideUp 0.75s cubic-bezier(0.2, 0, 0, 1) 0.12s both; }
+    .motion-card { transition: transform 250ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms ease-out; }
+    .motion-card:hover { transform: translateY(-4px); }
+    .product-card {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 150ms ease-out;
+      text-align: center;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.2, 0, 0, 1) var(--card-delay, 150ms) both;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+    .reveal-animate { animation: fadeSlideUp 0.6s cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-3d-float, .hero-enter, .hero-enter-delay, .reveal-animate, .product-card { animation: none; }
+      .motion-card:hover, .product-card:hover { transform: none; }
+    }
+  

@@ -1,0 +1,15 @@
+node_modules/
+frontend/dist/
+backend/data/*
+backend/logs/*
+backend/exports/
+!backend/data/.gitkeep
+!backend/logs/.gitkeep
+.env
+.env.*
+!.env.example
+*.log
+*.jsonl
+# Original reference photos and screenshot are kept locally.
+/images/
+/screen.png
