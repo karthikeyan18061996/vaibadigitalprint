@@ -2,7 +2,9 @@
 
 For GitHub publishing, Excel exports, Windows scheduling and future database migration, see [OPERATIONS.md](OPERATIONS.md).
 
-The original single-file website remains in `index.html`. The React version is in `frontend/`.
+For Vercel deployment and persistent PostgreSQL quotes, see [VERCEL-SETUP.md](VERCEL-SETUP.md).
+
+The React website is in `frontend/`. On Windows, double-click `Start-VAIBA.cmd` to start the site and open it in your browser. Keep the terminal window open. The root `index.html` contains local startup instructions.
 
 ## Run locally
 
@@ -37,4 +39,8 @@ Open http://127.0.0.1:3001. Set `PORT` and `HOST` to change the backend listenin
 
 The quote form saves requests locally and offers WhatsApp and email links for direct notification. It does not automatically send email or WhatsApp messages. Verify the contact details in the components and `quoteOptions.js` before deployment.
 
-Run checks with `npm test --prefix frontend` and `npm test --prefix backend`. The migration script in `scripts/import-html.mjs` regenerates several source files from the original HTML and can overwrite edits. Normal development does not require running it.
+Run checks with `npm test --prefix frontend` and `npm test --prefix backend`.
+
+Export quotes with `npm run export:excel --prefix backend`. Open `backend/exports/quotes-latest.xlsx` afterward. Close the workbook before exporting again.
+
+The `images/` folder contains the original high-resolution photos kept locally for reference. The website uses the optimized images in `frontend/public/images/`. Backend data, logs and exports are private local files excluded from Git.

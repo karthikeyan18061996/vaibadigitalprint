@@ -2,7 +2,7 @@ import http from 'node:http';
 import { appendFile, mkdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { randomUUID } from 'node:crypto';
+import { createQuote } from './quotes.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.resolve(root, '../frontend/dist');
@@ -35,18 +35,8 @@ const server = http.createServer(async (req, res) => {
     if (url.pathname === '/api/quote' && req.method === 'POST') {
       let input;
       try { input = await readBody(req); } catch { return json(res, 400, { error: 'Invalid request body' }); }
-      if (!input || typeof input !== 'object' || Array.isArray(input)) return json(res, 400, { error: 'Invalid quote' });
-      const limits = { name: 120, phone: 30, category: 80, product: 120, finish: 120, size: 120, notes: 2000 };
-      const quote = {};
-      for (const [key, limit] of Object.entries(limits)) {
-        if (input[key] != null && typeof input[key] !== 'string') return json(res, 400, { error: 'Invalid fields' });
-        quote[key] = (input[key] || '').trim();
-        if (quote[key].length > limit || (key !== 'notes' && !quote[key])) return json(res, 400, { error: 'Missing or oversized fields' });
-      }
-      const quantity = Number(input.quantity);
-      if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > 1000000 || !/^[+\d\s().-]{7,30}$/.test(quote.phone) || quote.phone.replace(/\D/g, '').length < 7)
-        return json(res, 400, { error: 'Invalid phone or quantity' });
-      const record = { id: randomUUID(), createdAt: new Date().toISOString(), ...quote, quantity };
+      let record;
+      try { record = createQuote(input); } catch { return json(res, 400, { error: 'Invalid quote' }); }
       await mkdir(dataDir, { recursive: true });
       await appendFile(path.join(dataDir, 'quotes.jsonl'), JSON.stringify(record) + '\n', { mode: 0o600 });
       await log('quote_saved', record.id);

@@ -9,7 +9,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
   </head>
   <body class="bg-surface text-on-surface font-body antialiased">
+    <div id="file-help" hidden style="max-width:42rem;margin:4rem auto;padding:1.5rem;font:16px/1.6 system-ui,sans-serif;color:#222">
+      <h1 style="font-size:1.8rem">Start the VAIBA website</h1>
+      <p>This React page needs the local server. Double-click <strong>Start-VAIBA.cmd</strong> in the main project folder.</p>
+      <p>Once it starts, open <a style="color:#a1000c;text-decoration:underline" href="http://127.0.0.1:5173">http://127.0.0.1:5173</a>.</p>
+    </div>
     <div id="root"></div>
+    <script>
+      if (location.protocol === 'file:') {
+        document.getElementById('file-help').hidden = false;
+        document.getElementById('root').hidden = true;
+      }
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
